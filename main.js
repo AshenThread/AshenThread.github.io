@@ -67,6 +67,7 @@
       /* private mode */
     }
     syncMenuLabel();
+    syncAlts();
   }
 
   function toggleMenu() {
@@ -130,6 +131,61 @@
   langBtns.forEach((btn) => {
     btn.addEventListener("click", () => applyLang(btn.dataset.lang));
   });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  let shots = [];
+  let shotIndex = 0;
+  const webpOk = document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0;
+
+  function altText(img) {
+    if (!img) return "";
+    const es = document.documentElement.lang === "es";
+    return img.getAttribute(es ? "data-alt-es" : "data-alt-en") || img.alt || "";
+  }
+
+  function syncAlts() {
+    const es = document.documentElement.lang === "es";
+    document.querySelectorAll("img[data-alt-en]").forEach((img) => {
+      const text = altText(img);
+      img.alt = text;
+      const button = img.closest(".shot-open");
+      if (button) button.setAttribute("aria-label", (es ? "Ampliar: " : "Enlarge: ") + text);
+    });
+    if (lightbox && lightbox.open) showShot(shotIndex);
+  }
+
+  function showShot(index) {
+    if (!shots.length || !lightboxImg) return;
+    shotIndex = (index + shots.length) % shots.length;
+    const button = shots[shotIndex];
+    const img = button.querySelector("img");
+    const source = button.querySelector("source");
+    const text = altText(img);
+    const webp = source ? source.getAttribute("srcset") : "";
+    lightboxImg.src = webpOk && webp ? webp : img.getAttribute("src");
+    lightboxImg.alt = text;
+    if (lightboxCaption) lightboxCaption.textContent = text;
+  }
+
+  document.querySelectorAll(".shot-open").forEach((button) => {
+    button.addEventListener("click", () => {
+      const project = button.closest(".project") || document;
+      shots = [...project.querySelectorAll(".shot-open")];
+      showShot(shots.indexOf(button));
+      if (lightbox && !lightbox.open) lightbox.showModal();
+    });
+  });
+
+  if (lightbox) {
+    lightbox.querySelector(".lightbox-close")?.addEventListener("click", () => lightbox.close());
+    lightbox.querySelector(".lightbox-prev")?.addEventListener("click", () => showShot(shotIndex - 1));
+    lightbox.querySelector(".lightbox-next")?.addEventListener("click", () => showShot(shotIndex + 1));
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
 
   let saved = "en";
   try {
