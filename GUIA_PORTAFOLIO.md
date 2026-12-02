@@ -1,86 +1,21 @@
-# Guia rapida para escalar el portafolio AshenThread
+# Cómo actualizar el portafolio
 
-Esta guia esta pensada para trabajar solo con `portafolio.html`.
+El sitio es `index.html`, `site.css` y `main.js`. GitHub Pages publica la raíz. No hay framework ni paso de build.
 
-## 1) Estructura minima por proyecto
+## Qué va en cada sección
 
-Cada proyecto debe tener:
-- Nombre del proyecto
-- Tipo (`unity`, `motion`, `ux`, `game`, `brand`)
-- Imagen principal (JPG/PNG)
-- Descripcion corta (objetivo + resultado)
-- Etiquetas (`tags`) de herramientas o enfoque
-- Opcional: link de video (YouTube/Vimeo)
+- Hero y Sobre mí: solo datos del CV (semestre, GPA, mayo 2028, inglés B2 sin certificado, UISEK, disponibilidad).
+- Habilidades: solo lo que está en los `package.json`, READMEs o el código de los repos públicos.
+- Proyectos web: stack, rol y enlaces comprobados. Si no hay demo pública, decirlo.
+- Cómo construyo con IA: PRD, `AGENTS.md`, hooks y tests que ya están en `main`. El PR #12 de Diario Gamer sigue abierto: no lo describas como si ya estuviera fusionado.
+- Diseño: Conecta Ecuador, UnderCooked y las piezas de Unity / motion. Es una sección secundaria.
 
-## 2) Convencion recomendada de archivos
+## Al agregar un proyecto
 
-- Imagenes Unity: `Imagenes/Unity_IMG/proyecto-nombre-01.png`
-- Imagenes Motion: `Imagenes/Motion_IMG/proyecto-nombre-01.png`
-- Mantener ratio 16:9 cuando sea posible (1600x900 o 1920x1080)
+1. Confirma el repositorio y, si existe, la demo (abre la URL).
+2. Escribe el rol con lo que el repo acredita. No inventes clientes, métricas ni testimonios.
+3. Duplica el texto en inglés (`.en`) y en español (`.es`).
+4. Si hay captura, expórtala a `images/` en JPG, ancho máximo 1400 px. No subas un PNG de varios megabytes.
+5. Revisa el encabezado en escritorio y en un ancho de teléfono: el menú se abre con el botón, y ES/EN cambia todo el texto visible.
 
-## 3) Herramientas permitidas
-
-Usa solo herramientas que realmente manejas:
-- Unity
-- C#
-- After Effects
-- Illustrator
-- Premiere Pro
-- Photoshop
-- HTML/CSS/JavaScript
-
-No incluir Blender.
-
-## 4) Template para agregar tarjeta al grid
-
-```html
-<div class="portfolio-item" data-category="unity ux">
-  <div class="portfolio-image">
-    <img src="Imagenes/Unity_IMG/tu-proyecto.png" alt="Nombre del proyecto">
-    <div class="portfolio-overlay">
-      <h3>Nombre del proyecto</h3>
-      <p>Descripcion corta del objetivo y del resultado.</p>
-      <div class="portfolio-tags">
-        <span class="tag">Unity</span>
-        <span class="tag">UI en Unity</span>
-      </div>
-    </div>
-  </div>
-</div>
-```
-
-## 5) Categorias de filtro disponibles
-
-- `unity`
-- `motion`
-- `ux`
-- `game`
-- `brand`
-
-Puedes combinar varias categorias separadas por espacio.
-
-Ejemplo:
-
-```html
-data-category="unity game ux"
-```
-
-## 6) Si quieres agregar video
-
-Opcion recomendada:
-- Mantener imagen en el grid
-- Agregar link externo al video dentro de la descripcion del caso de estudio
-
-Ejemplo:
-
-```html
-<p>Ver demo: <a href="https://youtube.com/..." target="_blank" rel="noopener noreferrer">YouTube</a></p>
-```
-
-## 7) Checklist antes de publicar
-
-- Verificar que la imagen carga
-- Verificar que el `data-category` coincide con filtros
-- Revisar ortografia
-- Confirmar que no aparece Blender
-- Revisar version ES y EN en selector de idioma
+`Styles.css` conserva estilos anteriores. Lo nuevo vive en `site.css`.
