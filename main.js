@@ -11,17 +11,17 @@
 
   const copy = {
     en: {
-      title: "Ismael Zambrano — Backend and AI-assisted web developer",
+      title: "Ismael Zambrano — Backend Developer | TypeScript, Node.js & APIs | Unity, VR & AR",
       description:
-        "Ismael Zambrano, Interactive Media Design student at USFQ (expected May 2028). REST APIs and web apps with TypeScript, Express, MongoDB, Supabase, and React.",
+        "Ismael Zambrano designs backend systems in TypeScript and Node.js, Unity games, and VR and AR apps. AI-accelerated development: he designs the architecture and integrates AI tools to speed up implementation. USFQ, expected May 2028.",
       locale: "en_US",
       menuOpen: "Open menu",
       menuClose: "Close menu",
     },
     es: {
-      title: "Ismael Zambrano — Desarrollador web backend y asistido por IA",
+      title: "Ismael Zambrano — Desarrollador backend | TypeScript, Node.js y APIs | Unity, RV y RA",
       description:
-        "Ismael Zambrano, estudiante de Diseño de Medios Interactivos en la USFQ (graduación prevista en mayo de 2028). APIs REST y apps web con TypeScript, Express, MongoDB, Supabase y React.",
+        "Ismael Zambrano diseña sistemas backend en TypeScript y Node.js, juegos en Unity y apps de realidad virtual y aumentada. Desarrollo acelerado con IA: diseña la arquitectura e integra herramientas de IA para acelerar la implementación. USFQ, mayo de 2028.",
       locale: "es_EC",
       menuOpen: "Abrir menú",
       menuClose: "Cerrar menú",
