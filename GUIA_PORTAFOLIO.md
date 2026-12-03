@@ -7,8 +7,9 @@ El sitio es `index.html`, `site.css` y `main.js`. GitHub Pages publica la raíz.
 - Hero y Sobre mí: solo datos del CV (semestre, GPA, mayo 2028, inglés B2 sin certificado, UISEK, disponibilidad).
 - Habilidades: solo lo que está en los `package.json`, READMEs o el código de los repos públicos.
 - Proyectos web: stack, rol y enlaces comprobados. Si no hay demo pública, decirlo.
-- Cómo construyo con IA: PRD, `AGENTS.md`, hooks y tests que ya están en `main`. El PR #12 de Diario Gamer sigue abierto: no lo describas como si ya estuviera fusionado.
-- Diseño: Conecta Ecuador, UnderCooked y las piezas de Unity / motion. Es una sección secundaria.
+- Cómo construyo: él diseña la arquitectura y la lógica, y las herramientas de IA aceleran la implementación. No lo presentes como si la IA diseñara el sistema. El PR #12 de Diario Gamer sigue abierto: no lo describas como si ya estuviera fusionado.
+- Unity, realidad virtual y realidad aumentada (iOS y Android) van en el hero y en habilidades, junto al backend. No inventes un proyecto de RV o RA si no está ya en el sitio.
+- Diseño: Conecta Ecuador, UnderCooked y las piezas de Unity / motion.
 
 ## Al agregar un proyecto
 
