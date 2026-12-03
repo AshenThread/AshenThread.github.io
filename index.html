@@ -52,6 +52,12 @@
     </script>
 </head>
 <body class="inter-font portfolio-page">
+    <svg class="grain" aria-hidden="true">
+        <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain)"/>
+    </svg>
     <div class="facet-field" aria-hidden="true">
         <svg class="facet facet-lattice" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="presentation">
             <defs>
@@ -63,7 +69,14 @@
             </defs>
             <rect width="1440" height="900" fill="url(#tri-lattice)"/>
         </svg>
+        <svg class="facet-defs" width="0" height="0" aria-hidden="true">
+            <filter id="chalk" x="-12%" y="-12%" width="124%" height="124%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
         <svg class="facet facet-hero" viewBox="0 0 760 680" role="presentation">
+            <g filter="url(#chalk)">
             <polygon points="40,620 250,70 430,210"/>
             <polygon points="250,70 430,210 360,130"/>
             <polygon points="250,70 520,20 430,210"/>
@@ -79,8 +92,10 @@
             <polygon points="540,400 640,520 390,610"/>
             <polygon points="90,240 210,40 70,120"/>
             <polygon points="620,300 750,240 700,420"/>
+            </g>
         </svg>
         <svg class="facet facet-side" viewBox="0 0 560 520" role="presentation">
+            <g filter="url(#chalk)">
             <polygon points="20,80 210,40 120,220"/>
             <polygon points="210,40 380,10 300,190"/>
             <polygon points="210,40 300,190 120,220"/>
@@ -93,6 +108,7 @@
             <polygon points="300,190 500,140 460,300"/>
             <polygon points="380,10 540,60 500,140"/>
             <polygon points="460,300 540,360 400,470"/>
+            </g>
         </svg>
     </div>
     <a class="skip-link" href="#contenido">
@@ -152,6 +168,8 @@
                 <div>
                     <p class="en">I study Interactive Media Design (Diseño de Medios Interactivos) at Universidad San Francisco de Quito. As of late 2026 I am in the 6th semester, with a GPA of 3.6/4.0, and I expect to graduate in May 2028. I work across backend systems, Unity game development, VR experiences, and AR apps for iOS and Android. The practice is AI-accelerated development: I design the architecture and logic of every system myself and integrate AI tools to accelerate implementation.</p>
                     <p class="es">Estudio Diseño de Medios Interactivos en la Universidad San Francisco de Quito. A finales de 2026 estoy en 6.º semestre, con un GPA de 3.6/4.0, y espero graduarme en mayo de 2028. Trabajo en sistemas backend, desarrollo de juegos en Unity, experiencias de realidad virtual y apps de realidad aumentada para iOS y Android. La práctica es desarrollo acelerado con IA: diseño la arquitectura y la lógica de cada sistema e integro herramientas de IA para acelerar la implementación.</p>
+                    <p class="mission en">AshenThread goes beyond functional game interfaces, using UI as a tool to deepen immersion and player experience.</p>
+                    <p class="mission es">AshenThread no solo hace que la interfaz de un videojuego sea funcional, sino que la utiliza como una herramienta para mejorar la inmersión y experiencia de juego.</p>
                     <h3><span class="en">Languages</span><span class="es">Idiomas</span></h3>
                     <p class="en">Spanish, native. English, B2, with no certificate.</p>
                     <p class="es">Español, nativo. Inglés, B2, sin certificado.</p>

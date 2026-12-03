@@ -1,11 +1,14 @@
 /* Layout for the 2026 portfolio. Loaded after Styles.css. */
 
 :root {
-  --bg: #0d0d0d;
-  --ink: #f4f1ea;
-  --muted: #cfc6b8;
-  --line: rgba(217, 210, 197, 0.28);
-  --cream: #e7e1d6;
+  --bg: #0D0D0D;
+  --ink: #D9D2C5;
+  --bone: #D9D2C5;
+  --taupe: #8C8274;
+  --graphite: #3C3F40;
+  --muted: #8C8274;
+  --line: #3C3F40;
+  --cream: #D9D2C5;
   --max: 1080px;
 }
 
@@ -45,14 +48,15 @@ header {
   top: 0.55rem;
   width: min(var(--max), calc(100% - 1.25rem));
   transform: translateX(-50%);
-  border-radius: 12px;
-  background: #0c0d12;
+  border-radius: 0;
+  border: 1px solid var(--graphite);
+  background: #0D0D0D;
   gap: 0.4rem 0.75rem;
 }
 
 header.scrolled,
 header:has(.navbar.open) {
-  background: #0c0d12;
+  background: #0D0D0D;
 }
 
 header.header-hidden {
@@ -111,10 +115,10 @@ main {
 
 .kicker {
   margin: 0 0 0.55rem;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--taupe);
+  font-size: 0.72rem;
   font-weight: 650;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -152,7 +156,7 @@ h3 {
 }
 
 p {
-  color: var(--muted);
+  color: var(--bone);
   line-height: 1.55;
 }
 
@@ -233,8 +237,10 @@ p {
 }
 
 section {
-  padding: 2.15rem 0 0.4rem;
-  border-top: 1px solid var(--line);
+  padding: 1.35rem 1.05rem 1.15rem;
+  margin-top: 1rem;
+  border: 1px solid var(--graphite);
+  background: rgba(13, 13, 13, 0.78);
   scroll-margin-top: 6.4rem;
 }
 
@@ -840,12 +846,68 @@ footer p {
     inset 0 -12px 0 -6px var(--cream);
 }
 
-section {
-  border-top: 0;
-  background-image: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
-  background-repeat: no-repeat;
-  background-size: 100% 1px;
-  background-position: top left;
+.mission {
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--graphite);
+  color: var(--bone);
+  letter-spacing: 0.01em;
+}
+
+.project {
+  margin-top: 1rem;
+  padding: 0.9rem 0.85rem 1rem;
+  border: 1px solid var(--graphite);
+  background: rgba(60, 63, 64, 0.18);
+}
+
+.project + .project {
+  border-top: 1px solid var(--graphite);
+}
+
+.design-card {
+  border: 1px solid var(--bone);
+  border-radius: 0;
+  background: #0D0D0D;
+}
+
+.skill-group h3,
+.about-grid h3 {
+  color: var(--taupe);
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+.actions a.primary::before,
+.contact-links a.primary::before {
+  content: "";
+  width: 0.72rem;
+  height: 0.72rem;
+  margin-right: 0.5rem;
+  border: 1px solid currentColor;
+  box-shadow: inset 3px 0 0 -2px currentColor, inset 0 3px 0 -2px currentColor;
+  flex: 0 0 auto;
+}
+
+.actions a::after,
+.links a::after,
+.contact-links a::after,
+.lang-btn::after,
+.lightbox-bar button::after,
+.back-to-top::after {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 7px, transparent 7px 9px);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
 }
 
 html {
