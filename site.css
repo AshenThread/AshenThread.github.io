@@ -636,11 +636,9 @@ footer p {
   }
 }
 
-/* Sharp controls: corner ticks and a small radial web. No pills. */
+/* Sharp controls: corner ticks only. The webs live in the page background. */
 :root {
   --tick: #e7e1d6;
-  --web-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36' viewBox='0 0 72 36'%3E%3Cg fill='none' stroke='%23d9d2c5' stroke-opacity='0.28' stroke-width='0.6'%3E%3Cpolygon points='36,2 70,18 36,34 2,18'/%3E%3Cpolygon points='36,8 60,18 36,28 12,18'/%3E%3Cpolygon points='36,13 50,18 36,23 22,18'/%3E%3Cpath d='M36 2V34M2 18H70M36 18L70 2M36 18L2 2M36 18L70 34M36 18L2 34'/%3E%3C/g%3E%3C/svg%3E");
-  --web-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36' viewBox='0 0 72 36'%3E%3Cg fill='none' stroke='%23161616' stroke-opacity='0.22' stroke-width='0.6'%3E%3Cpolygon points='36,2 70,18 36,34 2,18'/%3E%3Cpolygon points='36,8 60,18 36,28 12,18'/%3E%3Cpolygon points='36,13 50,18 36,23 22,18'/%3E%3Cpath d='M36 2V34M2 18H70M36 18L70 2M36 18L2 2M36 18L70 34M36 18L2 34'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .actions a,
@@ -651,7 +649,6 @@ footer p {
 .back-to-top,
 .lightbox-bar button {
   --mark: var(--tick);
-  --web: var(--web-light);
   position: relative;
   border-radius: 0;
   isolation: isolate;
@@ -664,21 +661,18 @@ footer p {
     linear-gradient(var(--mark), var(--mark)),
     linear-gradient(var(--mark), var(--mark)),
     linear-gradient(var(--mark), var(--mark)),
-    linear-gradient(var(--mark), var(--mark)),
-    var(--web);
+    linear-gradient(var(--mark), var(--mark));
   background-repeat: no-repeat;
   background-size:
     10px 1px, 1px 10px,
     10px 1px, 1px 10px,
     10px 1px, 1px 10px,
-    10px 1px, 1px 10px,
-    44px 22px;
+    10px 1px, 1px 10px;
   background-position:
     left 0 top 0, left 0 top 0,
     right 0 top 0, right 0 top 0,
     left 0 bottom 0, left 0 bottom 0,
-    right 0 bottom 0, right 0 bottom 0,
-    right -6px center;
+    right 0 bottom 0, right 0 bottom 0;
   transition: background-size 0.35s ease, background-position 0.45s ease, border-color 0.35s ease;
 }
 
@@ -720,14 +714,12 @@ footer p {
     16px 2px, 2px 16px,
     16px 2px, 2px 16px,
     16px 2px, 2px 16px,
-    16px 2px, 2px 16px,
-    64px 32px;
+    16px 2px, 2px 16px;
   background-position:
     left 0 top 0, left 0 top 0,
     right 0 top 0, right 0 top 0,
     left 0 bottom 0, left 0 bottom 0,
-    right 0 bottom 0, right 0 bottom 0,
-    right -18px center;
+    right 0 bottom 0, right 0 bottom 0;
   text-decoration: none;
 }
 
@@ -751,7 +743,6 @@ footer p {
 .lang-btn.active,
 .back-to-top {
   --mark: #161616;
-  --web: var(--web-dark);
   background-color: var(--cream);
   background-repeat: no-repeat;
   background-image:
@@ -762,8 +753,7 @@ footer p {
     linear-gradient(var(--mark), var(--mark)),
     linear-gradient(var(--mark), var(--mark)),
     linear-gradient(var(--mark), var(--mark)),
-    linear-gradient(var(--mark), var(--mark)),
-    var(--web);
+    linear-gradient(var(--mark), var(--mark));
   color: #161616;
   border-color: #161616;
 }
@@ -852,12 +842,90 @@ footer p {
 
 section {
   border-top: 0;
-  background-image:
-    linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent),
-    var(--web-light);
+  background-image: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
   background-repeat: no-repeat;
-  background-size: 100% 1px, 72px 16px;
-  background-position: top left, top center;
+  background-size: 100% 1px;
+  background-position: top left;
+}
+
+html {
+  background: #0d0d0d;
+}
+
+body.portfolio-page {
+  background: transparent;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.web-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.web {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  stroke: #d9d2c5;
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.2;
+}
+
+.web-hero {
+  width: min(980px, 92vw);
+  height: auto;
+  top: -220px;
+  right: -260px;
+  animation: web-drift 36s ease-in-out infinite alternate;
+}
+
+.web-side {
+  width: min(720px, 78vw);
+  height: auto;
+  left: -240px;
+  bottom: -160px;
+  opacity: 0.14;
+  animation: web-drift 44s ease-in-out infinite alternate-reverse;
+}
+
+.web-threads {
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+}
+
+@keyframes web-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-18px, 22px, 0); }
+}
+
+@media (max-width: 700px) {
+  .web-hero {
+    width: 150vw;
+    top: -28vw;
+    right: -62vw;
+    opacity: 0.16;
+  }
+
+  .web-side {
+    width: 120vw;
+    left: -70vw;
+    bottom: -20vw;
+    opacity: 0.12;
+  }
+
+  .web-threads {
+    opacity: 0.12;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -874,8 +942,11 @@ section {
   .lang-btn::after,
   .lightbox-bar button::after,
   .back-to-top::after,
-  .shot-open {
+  .shot-open,
+  .web-hero,
+  .web-side {
     transition: none;
+    animation: none;
   }
 }
 
